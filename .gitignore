@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+
+qa/server.out.log
+qa/server.err.log

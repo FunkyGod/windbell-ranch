@@ -1,0 +1,10 @@
+{
+  "bilibili": {
+    "title": "风铃马场 Windbell Ranch",
+    "slug": "windbell-ranch",
+    "category": "GAME",
+    "zip": "bilibili-toy/windbell-ranch-toy-1.0.0.zip",
+    "cover": "bilibili-toy/cover.jpg",
+    "icon": "bilibili-toy/icon.png"
+  }
+}
