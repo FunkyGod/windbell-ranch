@@ -1,0 +1,12 @@
+{
+  "api": "https://play.taptap.com/api/xd/",
+  "game": "u-9jj4tzbrr7",
+  "code": "jzszfq",
+  "url": "https://play.taptap.com/p/jzszfq-windbell-ranch",
+  "base": "b13b8d3d3410d77193eb",
+  "ignore": [
+    "*.md",
+    "LICENSE",
+    "LICENSE.txt"
+  ]
+}

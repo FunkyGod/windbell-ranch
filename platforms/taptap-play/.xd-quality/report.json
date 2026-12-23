@@ -1,0 +1,328 @@
+{
+  "schema": "xd-quality/1",
+  "tool": {
+    "name": "taptap-play",
+    "version": "1.0.0+62a7ba9033"
+  },
+  "generatedAt": "2026-12-23T14:54:54.508Z",
+  "purpose": "Self-check before publishing. Facts that were measured, suggestions tied to them, and questions only a person can answer. Not a score, not a gate. Observations with \"gate\": \"recommend\" are what the recommendation review would send back; \"review\" holds that rehearsal.",
+  "game": {
+    "title": "风铃马场 Windbell Ranch",
+    "ai": true,
+    "inputsDeclared": [
+      "tap",
+      "mouse",
+      "keyboard"
+    ],
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "orientation": "any",
+    "demo": {
+      "maxMs": 15000,
+      "maxScore": 3,
+      "maxLevel": 1,
+      "end": "fail"
+    },
+    "takeover": "continue",
+    "files": 56,
+    "bytes": 1072453
+  },
+  "check": {
+    "ok": true,
+    "blocking": 0,
+    "blockingIds": [],
+    "warnings": 3,
+    "ids": [
+      "i18n.required",
+      "i18n.required",
+      "i18n.suggested"
+    ],
+    "suggestedLocales": "Missing 12 of 12 additional platform languages: Traditional Chinese (zh-TW), Japanese (ja), Korean (ko), Spanish (es), French (fr), German (de), Brazilian Portuguese (pt-BR), Russian (ru), Indonesian (id), Thai (th), Vietnamese (vi), Arabic (ar). Missing catalog listing languages will be automatically translated by the platform in the background, and author translations always take priority."
+  },
+  "transfer": {
+    "estimatedBytes": 150636,
+    "limitBytes": 4194304,
+    "over": false
+  },
+  "browser": {
+    "used": false,
+    "reason": "No Chrome, Chromium, Edge or Brave was found on this computer. Install one, or set XD_QUALITY_BROWSER to its executable."
+  },
+  "runConfig": {
+    "sizes": [
+      {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "flow": "quick"
+      },
+      {
+        "name": "small",
+        "width": 320,
+        "height": 568,
+        "flow": "quick"
+      }
+    ],
+    "playSeconds": 3,
+    "seededInputs": true,
+    "externalRequests": "blocked",
+    "modelCalls": "none",
+    "uploads": "none"
+  },
+  "sizes": [],
+  "snapshot": "6b3fb2834df58cbe93d7",
+  "resumed": [],
+  "remaining": [],
+  "partial": false,
+  "observations": [
+    {
+      "evidence": [
+        "check.ids"
+      ],
+      "area": "tech",
+      "retest": "Run `taptap-play check`.",
+      "id": "review.languages",
+      "level": "fix",
+      "gate": "recommend",
+      "title": "Simplified Chinese or English is missing or incomplete",
+      "finding": "`taptap-play check` reports \"i18n.required\": locales/zh-CN.json and locales/en.json are not both present and valid.",
+      "basis": "A recommendation request needs both languages for the card and the gameplay text. Publishing to the community does not.",
+      "suggestion": "Run `taptap-play check` and follow the \"i18n.required\" lines: provide both files with matching `_meta`, `ui` and placeholders."
+    },
+    {
+      "evidence": [
+        "check.suggestedLocales"
+      ],
+      "id": "i18n.additional-languages",
+      "area": "playability",
+      "level": "note",
+      "title": "Additional platform languages are missing",
+      "finding": "Missing 12 of 12 additional platform languages: Traditional Chinese (zh-TW), Japanese (ja), Korean (ko), Spanish (es), French (fr), German (de), Brazilian Portuguese (pt-BR), Russian (ru), Indonesian (id), Thai (th), Vietnamese (vi), Arabic (ar). Missing catalog listing languages will be automatically translated by the platform in the background, and author translations always take priority.",
+      "basis": "From `taptap-play check` (\"i18n.suggested\"). Only Simplified Chinese and English are required for recommendation; missing optional languages never block publishing.",
+      "suggestion": "Add locales/<language>.json for all 14 platform languages (at least complete `_meta`, and `ui` where possible). Missing catalog listing languages are automatically translated by the platform in the background, and author translations always take priority.",
+      "retest": "Run `taptap-play check`."
+    }
+  ],
+  "unverified": [
+    {
+      "id": "quick",
+      "what": "Extended input, exit, retake and reload checks, and a full 20 second heartbeat watch",
+      "why": "Quick mode prioritises launch, takeover and the first input, and watches the heartbeat for 6 seconds.",
+      "how": "Run taptap-play quality without --quick for the full checks."
+    },
+    {
+      "id": "runtime",
+      "what": "Everything that needs the game to run: ready time, demo motion, heartbeat, takeover, input response, screenshots, errors, recovery",
+      "why": "No Chrome, Chromium, Edge or Brave was found on this computer. Install one, or set XD_QUALITY_BROWSER to its executable.",
+      "how": "Open the self-check page with `taptap-play quality --serve` and play on it (it records what it can see), or install `playwright-core` next to the game folder and run `taptap-play quality` again."
+    },
+    {
+      "id": "feel",
+      "what": "Hand feel and input latency on a real finger and a real phone",
+      "why": "Scripted touches in a desktop browser cannot judge feel; the browser runs without a phone GPU.",
+      "how": "Answer the play questions in the \"controls\" group on a phone, and play the busiest moment on the lowest-end device you have."
+    },
+    {
+      "id": "performance",
+      "what": "Real frame rate, heat, memory and battery",
+      "why": "This run uses software rendering on this computer.",
+      "how": "Play 5 minutes on a real phone; open the host performance monitor if you have it."
+    },
+    {
+      "id": "network",
+      "what": "Loading over a mobile network",
+      "why": "Everything is served from this computer.",
+      "how": "Use the first-screen estimate from `taptap-play check` and test on a real connection."
+    },
+    {
+      "id": "depth",
+      "what": "Whether the game stays interesting later (new decisions, consequences, mastery)",
+      "why": "Only a person playing can tell.",
+      "how": "Answer the \"depth\" questions with the opening, middle and late game."
+    },
+    {
+      "id": "recognition",
+      "what": "Whether the game is recognised at a glance and feels solid",
+      "why": "Needs real players.",
+      "how": "Answer the \"visual\" questions with five people."
+    },
+    {
+      "id": "sound",
+      "what": "Sound and vibration feel",
+      "why": "The check browser is silent.",
+      "how": "Answer \"sound-and-haptics\"."
+    },
+    {
+      "id": "lifecycle",
+      "what": "Switching apps, rotating mid-round, losing the graphics context, going offline",
+      "why": "Not driven by this run.",
+      "how": "Do it by hand once on a phone."
+    },
+    {
+      "id": "review",
+      "what": "Rehearsal of the recommendation review: start times, first-screen download, low-end frame rate, slow network, safe area",
+      "why": "Quick mode leaves it out.",
+      "how": "Run `taptap-play quality` (without --quick) on a computer with playwright-core and a local Chrome or Edge."
+    }
+  ],
+  "playQuestions": [
+    {
+      "id": "demo-hook",
+      "area": "playability",
+      "areaLabel": "Playability",
+      "title": "Does the demo make a stranger want to play?",
+      "ask": "Open the report's \"demo strip\" (the first seconds of the demo, frame by frame), then show the muted demo to someone who has not seen the game and say nothing. After the first second: is something already moving? After three seconds: can they say what is being controlled and what it is for? Before the demo ends: was there one moment that looked impressive or risky? Do they reach for the screen on their own?",
+      "ifNo": "Nothing moves at first: start the demo mid-action, not on a title, a count-in or an empty board. They cannot tell what is controlled: show the touch on the object itself and make its response the biggest change on screen. Nothing stands out: script one near miss, combo or reversal inside the demo limit. They watch but do not tap: end the demo on an open decision, never on the solved state, and do not play later content for them.",
+      "retest": "Run `taptap-play quality` again and compare the new demo strip with the old one, then repeat with a new person; three of five should reach for the screen."
+    },
+    {
+      "id": "first-touch",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "Can a new player start without being taught?",
+      "ask": "Mute the phone and cover every instruction, button label and score with a sticky note. Hand it to someone who has not seen the game and say nothing. Note where they touch first, whether a valid move happens within 5 seconds, and whether within 30 seconds they repeat or vary it on purpose.",
+      "ifNo": "They tap the wrong place: show the action once on the object they can control, and hide the hint as soon as they start. They tap a moving target and nothing happens: handle that tap against the layout from before takeover, so the first touch already changes the board. They do right but cannot tell: put the result where the action happened, and check that it reads with effects off.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "result-at-fingertip",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "Does every input show its result where it happened?",
+      "ask": "Make 10 inputs of different kinds (tap, drag, hold). For each one, say what changed on screen and where. Turn effects off or squint: can you still tell a right move from a wrong one, and the direction and the hit?",
+      "ifNo": "Move the feedback to the point of contact; make the state change itself readable (shape, position, colour), not only particles or sound; make the first input of a round change the situation.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "takeover-flow",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "Is the player playing the moment they tap?",
+      "ask": "Check the way your game.json declares it. With \"takeover\": \"continue\" (the default): during the demo, tap in the middle of a round, once on a moving target. Does the same round continue with that first tap counted, with nothing jumping? With \"takeover\": \"fresh\": tap during the demo. Does a new round start at once, with no menu, no second tap and no reload, and does its opening match what the demo showed? In both: could a first-time player act within a second, and do they know which round they are in? Then exit play: does the demo restart from the beginning, and does your progress survive?",
+      "ifNo": "Continue: cancel any pending demo action on takeover, keep the round, and apply the tap to the layout that was on screen when the finger went down. Fresh: start the human round on `mode: \"human\"` itself; keep the scene and camera, skip title and mode screens, and do not treat the takeover tap as a move. If a round cannot be joined halfway (a puzzle level, a deck, a song), switch to \"fresh\"; if every moment is readable, \"continue\" loses less. On handing back, save the human progress and restart the demo from its start.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "retry-loop",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "How fast and how safely can the player try again?",
+      "ask": "Fail on purpose three times. Time from the failure to the next valid input. Does the retry control stay in the same place and focus? Hit it from a rapid double tap, after rotating, and after returning from another screen: does anything else get triggered (reset save, share, claim twice)?",
+      "ifNo": "Keep one primary retry action fixed, away from where fingers were just tapping; ignore stray taps for a short moment after a result appears; keep destructive actions far from the tap zone.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "thumb-and-edges",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "Does the thumb hide the target, and do the edges work?",
+      "ask": "Play a whole round with one thumb on a small phone (320 × 568, or the smallest you have). Does your finger cover what you must see? Can you hit targets at the extreme corners and under the top 52 px bar? Rotate to landscape in the middle of a round: are the layout and hit areas still aligned?",
+      "ifNo": "Offset aim indicators from the finger, keep the main targets inside the safe area but extend the scene behind the bars, give controls at least 44 × 44 CSS px, and re-layout on every `safe` and resize message without restarting.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "silhouette-glance",
+      "area": "visual",
+      "areaLabel": "Visuals",
+      "title": "Can someone recognise this game at a glance?",
+      "ask": "Take a screenshot of the busiest moment. Remove the name, logo and score, and mix it with the play screens of two games of the same kind. Show five people for two seconds each. How many pick yours, and what reason do they give?",
+      "ifNo": "Name the one thing that should make it recognisable (subject silhouette, colour world, camera, motion) and push only that until a stranger can name it. Do not add decoration everywhere.",
+      "retest": "Repeat with five new people after the change; four of five should recognise it and say why."
+    },
+    {
+      "id": "real-time-3d-and-procedural",
+      "area": "visual",
+      "areaLabel": "Visuals",
+      "title": "Is the play view as deep and as solid as it could be?",
+      "ask": "Freeze a frame from the real play camera. Does the main subject read by its silhouette, or is it a flat sticker? Would this idea gain from real-time 3D with code-generated (procedural) models, where proportions, curves and bevels come from parameters? If you chose 2D on purpose, say so in your notes and ask instead whether layering (overlap, shadow, parallax, scale) gives the scene depth.",
+      "ifNo": "Real-time 3D with procedural geometry is the default recommendation: build the main subject and the scene in code, check the silhouette from the real camera, then add materials, light, contact shadows and motion feedback. Keep meshes cheap and shared, and keep the first screen light. Staying 2D is a valid choice: strengthen it with layering and consistent light instead.",
+      "retest": "Compare the same moment before and after; ask a player which one they would rather play."
+    },
+    {
+      "id": "light-and-contact",
+      "area": "visual",
+      "areaLabel": "Visuals",
+      "title": "Do light, shadow and contact agree with each other?",
+      "ask": "Move the camera or objects around. Do highlights and shadows come from one believable light? Do rough and glossy surfaces reflect differently? Does anything float, clip into another object, or lack a contact shadow? Watch start, turn and stop at normal speed: do weight and inertia feel right?",
+      "ifNo": "Fix the light first, then material response, then contact shadows; adjust acceleration and deceleration so motion has weight; make impacts show on the thing that was hit.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "busiest-moment",
+      "area": "visual",
+      "areaLabel": "Visuals",
+      "title": "Is the thing that matters the most readable when it is busiest?",
+      "ask": "Play the darkest or busiest moment on a small phone at normal speed. Hide the hints. Can you distinguish a reward from a hazard and spot a safe route while you can still steer? Can you track your character through a hit?",
+      "ifNo": "Separate obstacles from the background with shape, motion or rim lighting. Reduce competing effects. Frame the next decision earlier and keep the character visible during damage feedback.",
+      "retest": "Replay the same stretch without pausing. Ask a new player to point out the hazard and steer around it before the last safe turn."
+    },
+    {
+      "id": "minute-moments",
+      "area": "depth",
+      "areaLabel": "Depth",
+      "title": "Is there something new to decide late in the game?",
+      "ask": "Play the opening, the middle and the late game (use a save or a debug jump, and say which you used). For each, write the one experience you would tell a friend about. Are the three different? Then find the two most similar segments, strip numbers and colours: is there still a new decision?",
+      "ifNo": "Start from the earliest place where the player repeats the same decision and change it there: make a choice leave a consequence, let earlier effort open something that was not possible, or let skill change which moves are good. Do not add more of the same.",
+      "retest": "Replay the same three moments after the change and write the three experiences again."
+    },
+    {
+      "id": "choices-leave-consequences",
+      "area": "depth",
+      "areaLabel": "Depth",
+      "title": "Do choices change what happens next?",
+      "ask": "From one place, make two different decisions and play on for a while. What is different afterwards: who or what the player meets, where they can go, which problem they now have?",
+      "ifNo": "Make at least one early decision change what appears or what is possible later, and show the player that link when it pays off.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "mastery-changes-play",
+      "area": "depth",
+      "areaLabel": "Depth",
+      "title": "Does a practised player see something a beginner misses?",
+      "ask": "Let someone who has played an hour replay the opening. What opportunities do they use that a beginner does not? Change the situation: does the old best move still work, or does it need a new idea?",
+      "ifNo": "Add situations where the old solution stops working, or small rewards that only reveal themselves after practice, so skill changes the way the game is played.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "difficulty-ramp",
+      "area": "playability",
+      "areaLabel": "Playability",
+      "title": "Is the difficulty fair from one segment to the next?",
+      "ask": "For two neighbouring segments, play once badly and once well. Is it too hard to learn, impossible to control for long, or can a player win with eyes closed? Compare the first try, the failure reason and where players quit if you have level data.",
+      "ifNo": "Add one new idea per step, give a recoverable failure with a clear reason, and remove stretches where nothing is at stake.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "sound-and-haptics",
+      "area": "playability",
+      "areaLabel": "Playability",
+      "title": "Does it still read with sound and vibration off?",
+      "ask": "Turn sound on without taking over. Can you hear key actions in the demo, even after muting and unmuting or exiting play? Does it bear repeating without vibration? Can you still read the action when muted? Is the game silent in the background?",
+      "ifNo": "Make key events visible and audible. Try audio while running and unmuted, retry on unlock and on a gesture, and reserve haptics for play.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "leave-and-return",
+      "area": "playability",
+      "areaLabel": "Playability",
+      "title": "Does leaving and coming back keep the player safe?",
+      "ask": "Leave in the middle of a run (switch app, reload the page) and come back. Is the position kept? After a result, hold and release, then restart at once: any double reward, lost progress or accidental reset?",
+      "ifNo": "Save the player progress through the host (the `store` message) at the moments that matter, restore it on start, and make rewards and results idempotent.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    }
+  ],
+  "retest": {
+    "command": "taptap-play quality --quick",
+    "note": "Run it again after each change; \"sincePrevious\" lists what was resolved or is new."
+  },
+  "nextSteps": [
+    "Before applying for recommendation, fix what the review would send back: review.languages. These are measured the way the review measures them, against the same limits.",
+    "Play the game on a phone and answer the questions in \"playQuestions\" (feel, visuals, depth, playability). Pick the first \"no\" and change one thing for it.",
+    "Real-time 3D with procedural models is the default recommendation for depth and solidity; if the author chose 2D on purpose, keep it and strengthen layering, light and motion feedback instead.",
+    "This run had no browser. Install playwright-core next to the game (or in any parent folder), have Chrome or Edge on this computer, and run the command again; or use --serve for the self-check page.",
+    "Retest with `taptap-play quality --quick` and read \"sincePrevious\"; nothing here is required for publishing to the community."
+  ],
+  "sincePrevious": null
+}

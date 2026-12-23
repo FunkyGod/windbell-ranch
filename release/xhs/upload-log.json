@@ -1,0 +1,23 @@
+{
+  "release/xhs/icon.png": {
+    "fileId": "red_skill_tool_image/DXAL5ZtIhX2zEz9hBK4PMkdqKpI9NFxHYer6wTS3F5Ew7u8.png",
+    "md5": "88bfe2e5efbe1b480aec0ef1dce6a0f2",
+    "sha256": "63fdc3c333556ef8757b8ece3e6274b211c59db59154c06a81989a6aabf3416f",
+    "size": 81902,
+    "type": "image"
+  },
+  "release/xhs/cover.jpg": {
+    "fileId": "red_skill_tool_image/BPeqALT9rvnBN4khBMY6o7z7P65RZ-M0WYam68p8Bihl9BM.jpg",
+    "md5": "0876698048f61b21c918e69f8d7b0cc2",
+    "sha256": "7160dce0a0e8070f6610f9a3cf5da6963ed46ef210b0ca8052533ec949e4ed57",
+    "size": 59602,
+    "type": "image"
+  },
+  "release/xhs/windbell-ranch-xhs-1.0.0.zip": {
+    "fileId": "red_app/ZC850pLjwe17VF_pkNJEG2Le2XQYyGJiej2yJHUPWqcFMw0.zip",
+    "md5": "c21aab0ba36ea65ce965763ac4e785cb",
+    "sha256": "b64301ac533e7d52d5e105090fb8cce60769b374d7b4b47617db30afb490b193",
+    "size": 282104,
+    "type": "pkg"
+  }
+}

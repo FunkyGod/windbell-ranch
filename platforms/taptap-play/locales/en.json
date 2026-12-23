@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "title": "Windbell Ranch",
+    "desc": "Care for horses, train and compete, breed foals and grow your hand-drawn cozy ranch.",
+    "howto": [
+      "Use the bottom-right menu to feed, groom, clean hooves and treat horses",
+      "Train strength, courage and stamina, then enter show jumping and cross-country events",
+      "Buy a stallion at the market and breed foals in the breeding panel",
+      "Upgrade stables and facilities, hire staff and grow your ranch"
+    ],
+    "hint": "Open the menu to start caring",
+    "tags": [
+      "Casual",
+      "Simulation"
+    ]
+  },
+  "ui": {}
+}

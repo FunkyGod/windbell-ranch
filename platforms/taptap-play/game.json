@@ -1,0 +1,30 @@
+{
+  "title": "风铃马场 Windbell Ranch",
+  "desc": "照料、训练、比赛与繁育，经营你的手绘治愈系马场。",
+  "category": "casual",
+  "tags": [
+    "Casual",
+    "Simulation"
+  ],
+  "howto": [
+    "点右下角菜单喂食、刷毛、清蹄、医疗来照料马匹",
+    "训练力量、勇气与耐力，参加场地障碍赛和越野赛赢取奖金",
+    "去马市选购种公马，在繁育面板培育幼驹",
+    "升级马厩与设施、雇佣员工，让马场热闹起来"
+  ],
+  "hint": "点右下角菜单开始照料",
+  "inputs": [
+    "tap",
+    "mouse",
+    "keyboard"
+  ],
+  "platforms": [
+    "mobile",
+    "desktop"
+  ],
+  "orientation": "any",
+  "cover": "cover.webp",
+  "poster": "#F6EDDB",
+  "mark": "🐴",
+  "ai": false
+}
