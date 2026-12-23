@@ -67,7 +67,10 @@ button:focus-visible {
 
 #app {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100vw;
   height: 100vh;
   height: 100dvh;
@@ -79,7 +82,10 @@ button:focus-visible {
 
 #scene {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -93,7 +99,10 @@ body.grooming #scene {
 
 #paper-grain {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 2;
   opacity: 0.5;
@@ -115,7 +124,10 @@ body.grooming #scene {
 .paper::after {
   content: "";
   position: absolute;
-  inset: 4px;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
   border: 1.5px dashed rgba(107, 74, 47, 0.22);
   border-radius: inherit;
   pointer-events: none;
@@ -124,7 +136,10 @@ body.grooming #scene {
 /* ---------------- HUD 容器 ---------------- */
 #hud {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 5;
   pointer-events: none;
   transition: opacity 0.45s ease;
@@ -472,7 +487,10 @@ body.grooming #scene {
 
 .stat-fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: 0;
   width: 0%;
   border-radius: 6px;
   background: var(--stat-color, var(--grass));
@@ -482,7 +500,10 @@ body.grooming #scene {
 .stat-fill::after {
   content: "";
   position: absolute;
-  inset: 1px 2px auto 2px;
+  top: 1px;
+  right: 2px;
+  bottom: auto;
+  left: 2px;
   height: 3px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.35);
@@ -565,6 +586,8 @@ body.grooming #scene {
   gap: 6px;
   pointer-events: none !important;
   z-index: 80; /* 高于弹窗遮罩(60)，读档/存档提示在引导弹窗打开时也能看见 */
+  width: 90vw;
+  max-width: 460px;
   width: min(460px, 90vw);
 }
 
@@ -621,6 +644,8 @@ body.grooming #scene {
   left: 50%;
   bottom: 20px;
   transform: translateX(-50%);
+  width: calc(100vw - 24px);
+  max-width: 640px;
   width: min(640px, calc(100vw - 24px));
   padding: 10px 14px;
   display: flex;
@@ -913,7 +938,10 @@ body.grooming #bottom-bar {
 /* ---------------- 模态弹窗 ---------------- */
 #modal-root {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 60;
   display: flex;
   align-items: center;
@@ -932,7 +960,10 @@ body.grooming #bottom-bar {
 }
 
 .modal {
+  width: 96vw;
+  max-width: 760px;
   width: min(760px, 96vw);
+  max-height: 88vh;
   max-height: min(88vh, 720px);
   display: flex;
   flex-direction: column;
@@ -941,6 +972,8 @@ body.grooming #bottom-bar {
 }
 
 .modal.narrow {
+  width: 96vw;
+  max-width: 560px;
   width: min(560px, 96vw);
 }
 
@@ -1610,7 +1643,10 @@ body.grooming #bottom-bar {
 /* ---------------- 加载屏 ---------------- */
 #loading-screen {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 100;
   display: flex;
   align-items: center;
@@ -1625,6 +1661,8 @@ body.grooming #bottom-bar {
 }
 
 .loading-card {
+  width: 88vw;
+  max-width: 360px;
   width: min(360px, 88vw);
   padding: 26px 26px 22px;
   text-align: center;
