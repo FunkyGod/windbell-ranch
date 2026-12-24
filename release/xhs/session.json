@@ -6,5 +6,9 @@
   "pkgFileId": "red_app/ZC850pLjwe17VF_pkNJEG2Le2XQYyGJiej2yJHUPWqcFMw0.zip",
   "pkgMd5": "c21aab0ba36ea65ce965763ac4e785cb",
   "previewPlanHash": "1fcf5bd2340534dab2f16c684e855c7a9ddbc29ad9df05566bf86e70a5dc112f",
-  "previewApproved": false
+  "previewApproved": true,
+  "appId": "6b2c61f6fae1a5001513d3b5",
+  "submitted": true,
+  "statusText": "审核中",
+  "submittedAt": "2026-12-23T23:29:00+08:00"
 }

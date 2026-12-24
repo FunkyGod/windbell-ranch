@@ -249,7 +249,7 @@ function renderTrain(host: PanelHost): PanelRender {
       </div>`;
   }
   body += `</div>`;
-  body += `<div class="intro-note" style="margin-top:12px;margin-bottom:0">训练效果会受心情、健康、洁净度、性格、训练场与教练加成影响；连续训练会增加伤病风险。</div>`;
+  body += `<div class="intro-note" style="margin-top:12px;margin-bottom:0">训练受心情、健康、洁净、性格、场地与教练加成；连续训练会增加伤病风险。</div>`;
 
   return {
     title: '训练',
@@ -312,7 +312,7 @@ function renderCompete(host: PanelHost): PanelRender {
     参赛马匹：<b>${esc(horse.name)}</b>（${esc(sexLabel(horse.sex))}）
     · 力量 <b>${Math.round(horse.stats.muscle)}</b> · 勇气 <b>${Math.round(horse.stats.courage)}</b> · 耐力 <b>${Math.round(horse.stats.stamina)}</b>
     · 健康 <b>${Math.round(horse.stats.health)}</b> · 心情 <b>${Math.round(horse.stats.mood)}</b>
-    <br>当前可报名 <b>${eligible}</b> 场；每匹马每天只能参加 1 场比赛，报名费从资金中扣除。
+    <br>每天每马 1 场 · 可报名 <b>${eligible}</b> 场
   </div>`;
 
   for (const disc of ['showjumping', 'crosscountry'] as const) {
@@ -579,8 +579,8 @@ function renderBreed(host: PanelHost, params: PanelParams): PanelRender {
   }
 
   body += `<div class="intro-note">
-    为马场的母马挑选一匹成年种公马：配种费 <b>${BREEDING_FEE} 金币</b>，幼驹出生后继承父母的毛色、白斑、性格与潜力；母马产后需休养 ${BREEDING_COOLDOWN_DAYS} 天，幼驹 ${FOAL_MATURE_DAYS} 天后成年。
-    <br>当前马厩：<b>${state.horses.length} / ${getStableCapacity(state)}</b> 个马位 · 资金 <b>${state.money}</b> 金币。
+    选一匹成年种公马：配种费 <b>${BREEDING_FEE} 金币</b>，幼驹继承父母毛色、白斑、性格与潜力；母马休养 ${BREEDING_COOLDOWN_DAYS} 天，幼驹 ${FOAL_MATURE_DAYS} 天成年。
+    <br>马厩 <b>${state.horses.length} / ${getStableCapacity(state)}</b> · 资金 <b>${state.money}</b> 金币
   </div>`;
 
   if (mares.length === 0 || stallions.length === 0) {

@@ -534,6 +534,7 @@ export class SceneRenderer {
         c.fillStyle = `rgba(34,44,86,${0.5 * night})`;
         c.fillRect(0, 0, w, h);
       }
+      this.drawSunAtmosphere(c, l, hour, night);
     } else {
       this.drawProceduralBackdrop(c, l, hour, night);
     }
@@ -561,6 +562,26 @@ export class SceneRenderer {
         mood: this.horse.mood,
         name: this.horse.name,
       };
+      // 脚下软阴影：让马匹稳稳站在草地上
+      if (bgImg) {
+        c.save();
+        const shadow = c.createRadialGradient(
+          l.horseX,
+          l.horseY + 2,
+          10 * l.scale,
+          l.horseX,
+          l.horseY + 2,
+          190 * l.scale,
+        );
+        shadow.addColorStop(0, `rgba(74, 52, 32, ${0.26 * (1 - night * 0.55)})`);
+        shadow.addColorStop(0.55, `rgba(74, 52, 32, ${0.12 * (1 - night * 0.55)})`);
+        shadow.addColorStop(1, 'rgba(74, 52, 32, 0)');
+        c.fillStyle = shadow;
+        c.beginPath();
+        c.ellipse(l.horseX, l.horseY + 2, 205 * l.scale, 34 * l.scale, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
       // 选中光环：脚下柔和光圈
       c.save();
       const pulse = 0.5 + 0.5 * Math.sin(this.t * 1.8);
@@ -594,7 +615,80 @@ export class SceneRenderer {
 
     // 7) 前景草与纸感暗角
     if (!bgImg) this.drawForeground(c, l, hour, night);
+    else this.drawForegroundGrass(c, l, night);
     this.drawVignette(c);
+  }
+
+  // 背景图模式下的暖阳、光束与前景草，增加场景纵深与呼吸感
+  private drawSunAtmosphere(c: CanvasRenderingContext2D, l: SceneLayout, hour: number, night: number) {
+    const { w, h } = this;
+    const day = 1 - night;
+    if (day < 0.08) return;
+    c.save();
+    // 右上角柔和暖光
+    const sx = w * 0.78;
+    const sy = l.horizonY * 0.18;
+    const glow = c.createRadialGradient(sx, sy, 10, sx, sy, w * 0.55);
+    glow.addColorStop(0, `rgba(255, 244, 206, ${0.30 * day})`);
+    glow.addColorStop(0.45, `rgba(255, 226, 160, ${0.12 * day})`);
+    glow.addColorStop(1, 'rgba(255, 226, 160, 0)');
+    c.fillStyle = glow;
+    c.fillRect(0, 0, w, h);
+    // 斜向光束（缓慢呼吸）
+    const breathe = 0.75 + 0.25 * Math.sin(this.t * 0.5);
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const x0 = w * (0.62 + i * 0.11);
+      const beam = c.createLinearGradient(x0, 0, x0 - w * 0.28, h * 0.82);
+      beam.addColorStop(0, `rgba(255, 240, 190, ${(0.10 - i * 0.022) * day * breathe})`);
+      beam.addColorStop(1, 'rgba(255, 240, 190, 0)');
+      c.fillStyle = beam;
+      c.beginPath();
+      c.moveTo(x0, 0);
+      c.lineTo(x0 + w * 0.06, 0);
+      c.lineTo(x0 - w * 0.22, h * 0.82);
+      c.lineTo(x0 - w * 0.32, h * 0.82);
+      c.closePath();
+      c.fill();
+    }
+    c.restore();
+  }
+
+  private drawForegroundGrass(c: CanvasRenderingContext2D, l: SceneLayout, night: number) {
+    const { w, h } = this;
+    const tint = night > 0.5 ? '#2f4a34' : '#5e8a45';
+    c.save();
+    c.lineCap = 'round';
+    const tuft = (bx: number, by: number, scale: number, phase: number, dark: boolean) => {
+      const sway = Math.sin(this.t * 1.35 + phase) * 4.2 * scale;
+      c.strokeStyle = dark ? tint : night > 0.5 ? '#446a47' : '#7dab56';
+      c.globalAlpha = dark ? 0.78 : 0.62;
+      for (let k = -3; k <= 3; k++) {
+        const lean = k * 5.2 * scale + sway;
+        const len = (24 + Math.abs(k === 0 ? 12 : 8 - Math.abs(k) * 1.5)) * scale;
+        c.lineWidth = Math.max(1.5, 2.6 * scale);
+        c.beginPath();
+        c.moveTo(bx + k * 4.5 * scale, by);
+        c.quadraticCurveTo(bx + k * 4.5 * scale + lean * 0.35, by - len * 0.55, bx + k * 4.5 * scale + lean, by - len);
+        c.stroke();
+      }
+    };
+    const baseY = h + 4;
+    for (let i = 0; i < 8; i++) {
+      tuft(w * (0.02 + i * 0.028), baseY, 1.15 + (i % 3) * 0.18, i * 0.7, true);
+      tuft(w * (0.76 + i * 0.034), baseY, 1.1 + ((i + 1) % 3) * 0.16, i * 0.9 + 1.4, true);
+    }
+    for (let i = 0; i < 4; i++) {
+      tuft(w * (0.36 + i * 0.085), baseY, 0.8 + (i % 2) * 0.14, i * 0.8 + 2.3, false);
+    }
+    // 底部薄雾柔化前景
+    const haze = c.createLinearGradient(0, h * 0.86, 0, h);
+    haze.addColorStop(0, 'rgba(246, 237, 219, 0)');
+    haze.addColorStop(1, night > 0.5 ? 'rgba(20, 28, 48, 0.22)' : 'rgba(246, 237, 219, 0.26)');
+    c.globalAlpha = 1;
+    c.fillStyle = haze;
+    c.fillRect(0, h * 0.86, w, h * 0.14);
+    c.restore();
   }
 
   // ---------------- 天空与背景 ----------------
